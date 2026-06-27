@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Karen ❤️</title>
+  <meta name="description" content="Una página romántica especial para ti, Karen. Feliz cumpleaños, amor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Canvas for particles / petals -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- ── HERO SECTION ── -->
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <div class="crown-emoji" aria-hidden="true">👑</div>
+      <h1 class="hero-title">
+        <span class="line-1">🎉 Feliz Cumpleaños,</span>
+        <span class="line-2">Amor ❤️</span>
+      </h1>
+      <p class="hero-subtitle">
+        Te voy a querer siempre, <em>Karen</em> 🌹
+      </p>
+      <div class="gold-divider" aria-hidden="true">
+        <span></span><span class="diamond">✦❤️</span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── LETTER SECTION ── -->
+  <section class="letter-section" id="letter">
+    <div class="letter-card glass">
+      <div class="letter-header">
+        <span class="letter-rose" aria-hidden="true">🌹</span>
+        <h2 class="letter-title">Una carta para ti</h2>
+        <span class="letter-rose" aria-hidden="true">🌹</span>
+      </div>
+      <div class="letter-body">
+        <p class="letter-salutation">Querida Karen,</p>
+
+        <p>Hoy, en un día tan especial, solo quiero desearte un cumpleaños lleno de alegría, paz y, sobre todo, muchísima salud. Que Dios te bendiga cada día, cuide de ti y te permita disfrutar de una vida larga, plena y llena de momentos que te hagan sonreír. Mereces despertar cada mañana con esperanza, tranquilidad y la certeza de que aún quedan muchos sueños por cumplir.</p>
+
+        <p>Quiero que nunca olvides la mujer tan maravillosa que eres. Eres una persona fuerte, inteligente, noble y con un corazón capaz de iluminar la vida de quienes tienen la fortuna de conocerte. Confía siempre en ti, incluso cuando las circunstancias parezcan difíciles. Dentro de ti existe una fuerza inmensa que puede llevarte mucho más lejos de lo que imaginas.</p>
+
+        <p>La vida nos presenta desafíos, momentos de incertidumbre y batallas que muchas veces no elegimos, pero también nos regala nuevas oportunidades para crecer. Hay tiempos para luchar, tiempos para aprender, tiempos para sanar, para perdonar, para reconstruirse y volver a comenzar. Cada etapa tiene un propósito, y estoy seguro de que las mejores páginas de tu historia aún están por escribirse.</p>
+
+        <p>Deseo de todo corazón que puedas cumplir cada uno de los anhelos que guardas en tu corazón. Que alcances todas tus metas, que nunca dejes de perseguir aquello que te hace feliz y que la vida te sorprenda con personas y experiencias que te llenen de paz. Mereces amor, mereces tranquilidad, mereces éxito y, sobre todo, mereces muchísima salud para disfrutar de todo lo hermoso que aún está por venir.</p>
+
+        <p>Quiero que también recuerdes que hay personas que te quieren profundamente y que siempre desearán verte sonreír. Nunca dudes del cariño que has sembrado en quienes te rodean, porque eres una persona muy valiosa y especial.</p>
+
+        <p>Sin importar el rumbo que tome la vida, siempre ocuparás un lugar muy especial en mi corazón. Hay personas que llegan para marcar nuestra historia de una forma tan bonita que sería imposible olvidarlas. No vale la pena terminar mal con alguien que en algún momento lo significó todo para nosotros. Yo prefiero conservar con cariño cada recuerdo, cada enseñanza y cada instante compartido, porque forman parte de una etapa muy hermosa de mi vida.</p>
+
+        <p>Gracias por haber sido parte de mi historia. Hoy solo quiero verte feliz, plena y rodeada de amor. Que Dios ilumine cada uno de tus pasos, cuide siempre de ti y haga realidad todos los sueños que guardas en tu corazón.</p>
+
+        <p class="letter-sign">Con mucho cariño,<br><strong>David ❤️</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FLOATING HEARTS ── -->
+  <div id="floatingHearts" aria-hidden="true"></div>
+
+  <!-- ── MUSIC PLAYER ── -->
+  <div class="player glass" id="musicPlayer" role="complementary" aria-label="Reproductor de música">
+    <div class="player-info">
+      <span class="player-note" aria-hidden="true">♫</span>
+      <div class="player-meta">
+        <span class="player-title" id="songTitle">Tu canción favorita</span>
+        <span class="player-subtitle">Para ti, Karen</span>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="playBtn" class="play-btn" aria-label="Reproducir o pausar música">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="display:none">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+      </button>
+    </div>
+    <audio id="audio" loop preload="metadata">
+      <!-- Coloca aquí tu canción: <source src="music/tu-cancion.mp3" type="audio/mpeg"> -->
+    </audio>
+    <div class="player-hint" id="playerHint">Toca cualquier parte para activar ♪</div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
