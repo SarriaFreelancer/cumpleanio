@@ -343,3 +343,67 @@ document.querySelector('.hero-title')?.addEventListener('mouseleave', () => {
   const title = document.querySelector('.hero-title');
   if (title) title.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
 });
+
+// ─────────────────────────────────────────────
+// 7.  SEPARATION COUNTER — desde el 22 de junio de 2026
+// ─────────────────────────────────────────────
+
+(function initCounter() {
+  // Fecha de separación: 22 de junio de 2026 a las 00:00:00 hora local
+  const START = new Date('2026-06-22T00:00:00');
+
+  const elDays    = document.getElementById('cDays');
+  const elHours   = document.getElementById('cHours');
+  const elMinutes = document.getElementById('cMinutes');
+  const elSeconds = document.getElementById('cSeconds');
+
+  if (!elDays) return; // Si el elemento no existe, salir
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function animateTick(el) {
+    el.classList.remove('tick');
+    // Forzar reflow para reiniciar la animación
+    void el.offsetWidth;
+    el.classList.add('tick');
+    setTimeout(() => el.classList.remove('tick'), 150);
+  }
+
+  let lastSecond = -1;
+
+  function update() {
+    const now     = new Date();
+    const diff    = Math.max(0, now - START); // ms transcurridos
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const seconds      = totalSeconds % 60;
+    const totalMinutes = Math.floor(totalSeconds / 60);
+    const minutes      = totalMinutes % 60;
+    const totalHours   = Math.floor(totalMinutes / 60);
+    const hours        = totalHours % 24;
+    const days         = Math.floor(totalHours / 24);
+
+    elDays.textContent    = pad(days);
+    elHours.textContent   = pad(hours);
+    elMinutes.textContent = pad(minutes);
+    elSeconds.textContent = pad(seconds);
+
+    // Micro-bounce solo cuando cambia el segundo
+    if (seconds !== lastSecond) {
+      animateTick(elSeconds);
+      if (seconds === 0) {
+        animateTick(elMinutes);
+        if (minutes === 0) {
+          animateTick(elHours);
+          if (hours === 0) animateTick(elDays);
+        }
+      }
+      lastSecond = seconds;
+    }
+  }
+
+  update();
+  setInterval(update, 500); // Actualizar cada 500ms para mayor precisión
+})();
